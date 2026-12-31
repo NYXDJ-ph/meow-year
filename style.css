@@ -1,0 +1,631 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* WELCOME PAGE */
+
+.welcome-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #f8c8dc 0%,
+        #fce4ec 40%,
+        #ffffff 100%
+    );
+}
+
+#enterButton {
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: red;
+    font-size: 18px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+#enterButton:hover {
+    opacity: 0.7;
+}
+
+/* MUSIC PAGE */
+
+.music-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 45px 20px 60px;
+    color: white;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(10, 10, 15, 0.96),
+        rgba(30, 15, 35, 0.94)
+    );
+
+    transition: background 0.8s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HEADER */
+
+.music-header {
+    margin-bottom: 25px;
+}
+
+.music-header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #b9b1bd;
+    font-size: 14px;
+}
+
+/* 3D ALBUM CAROUSEL */
+
+.carousel-section {
+    width: 100%;
+    max-width: 1100px;
+    height: 390px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.carousel-container {
+    width: 100%;
+    height: 350px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1600px;
+    perspective-origin: center center;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.carousel-container.dragging {
+    cursor: grabbing;
+}
+
+.carousel-ring {
+    width: 190px;
+    height: 190px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.album-card {
+    width: 190px;
+    height: 190px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #211d25;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transition:
+        transform 0.8s ease,
+        filter 0.6s ease,
+        opacity 0.6s ease;
+}
+
+.album-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+.album-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.55),
+        transparent 55%
+    );
+    pointer-events: none;
+}
+
+.album-card.selected {
+    box-shadow:
+        0 0 25px rgba(226, 157, 196, 0.35),
+        0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+.album-card:hover {
+    filter: brightness(1.12);
+}
+
+.album-card-title {
+    position: absolute;
+    z-index: 2;
+    bottom: 12px;
+    left: 8px;
+    right: 8px;
+    color: white;
+    font-size: 11px;
+    text-align: center;
+    text-shadow: 0 2px 5px black;
+}
+
+/* CAROUSEL ARROWS */
+
+.carousel-arrow {
+    position: absolute;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-arrow:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.08);
+}
+
+.left-arrow {
+    left: 5px;
+}
+
+.right-arrow {
+    right: 5px;
+}
+
+/* SONG INFORMATION */
+
+.song-information {
+    margin: 0 auto 25px;
+    min-height: 65px;
+}
+
+.now-playing-label {
+    color: #c99ab6;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.song-information h2 {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.song-information p:last-child {
+    color: #aaa1ad;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* PLAYER */
+
+.player {
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+}
+
+.player-artwork-container {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.player-artwork-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-artwork-container.playing img {
+    animation: artworkPulse 3s ease-in-out infinite;
+}
+
+@keyframes artworkPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+.player-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-details h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.player-details > p {
+    color: #aaa1ad;
+    font-size: 12px;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 17px;
+    color: #bcb4c0;
+    font-size: 10px;
+}
+
+#progressBar {
+    flex: 1;
+    min-width: 0;
+    accent-color: #d89cba;
+    cursor: pointer;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.player-controls button {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.player-controls button:hover {
+    background: rgba(216, 156, 186, 0.35);
+    transform: scale(1.1);
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    color: #aaa1ad;
+    font-size: 11px;
+}
+
+#volumeControl {
+    width: 100px;
+    accent-color: #d89cba;
+    cursor: pointer;
+}
+
+/* GIFT BUTTON */
+
+.gift-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 0 20px;
+}
+
+.gift-button {
+    width: 65px;
+    height: 65px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.gift-button:hover {
+    transform: translateY(-5px) scale(1.08);
+    background: rgba(216, 156, 186, 0.2);
+}
+
+/* GIFT MESSAGE MODAL */
+
+.gift-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.gift-modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.gift-content {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    min-height: 390px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(38, 27, 42, 0.98),
+        rgba(20, 18, 27, 0.98)
+    );
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+    transform: translateY(15px) scale(0.97);
+    transition: transform 0.35s ease;
+}
+
+.gift-modal.show .gift-content {
+    transform: translateY(0) scale(1);
+}
+
+.close-gift-button {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.close-gift-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* MESSAGE ON THE LEFT */
+
+.gift-message {
+    text-align: left;
+    padding: 10px 0;
+}
+
+.gift-message h2 {
+    color: #f5c5dc;
+    font-size: clamp(23px, 3vw, 31px);
+    margin-bottom: 20px;
+    line-height: 1.25;
+}
+
+.gift-message p {
+    color: #e0d8e2;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+/* BUBU AND DUDU GIF COVERFLOW */
+
+.gift-gif-section {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.gift-gif-coverflow {
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+    height: 250px;
+    transform-style: preserve-3d;
+}
+
+.gift-gif-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 210px;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.65);
+
+    transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.85s ease,
+        filter 0.85s ease;
+}
+
+.gift-gif-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.gift-gif-card.center {
+    z-index: 3;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: brightness(1);
+}
+
+.gift-gif-card.left {
+    z-index: 2;
+    opacity: 0.55;
+    transform: translate(-105%, -50%) scale(0.72) rotateY(18deg);
+    filter: brightness(0.7);
+}
+
+.gift-gif-card.right {
+    z-index: 2;
+    opacity: 0.55;
+    transform: translate(5%, -50%) scale(0.72) rotateY(-18deg);
+    filter: brightness(0.7);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .gift-modal {
+        padding: 15px;
+        overflow-y: auto;
+        align-items: flex-start;
+    }
+
+    .gift-content {
+        max-width: 460px;
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 45px 25px 25px;
+        margin: auto 0;
+    }
+
+    .gift-message {
+        padding: 5px 0;
+    }
+
+    .gift-message h2 {
+        margin-bottom: 14px;
+    }
+
+    .gift-message p {
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+    }
+
+    .gift-gif-section {
+        height: 230px;
+        margin-top: 5px;
+    }
+
+    .gift-gif-coverflow {
+        height: 210px;
+    }
+
+    .gift-gif-card {
+        width: 175px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 600px) {
+    .music-page {
+        padding: 35px 12px 40px;
+    }
+
+    .carousel-section {
+        height: 320px;
+    }
+
+    .carousel-container {
+        height: 300px;
+    }
+
+    .carousel-ring {
+        width: 145px;
+        height: 145px;
+    }
+
+    .album-card {
+        width: 145px;
+        height: 145px;
+    }
+
+    .carousel-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .player {
+        gap: 13px;
+        padding: 14px;
+    }
+
+    .player-artwork-container {
+        width: 85px;
+        height: 85px;
+    }
+
+    .gift-section {
+        padding-top: 50px;
+    }
+}

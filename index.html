@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Welcome Page -->
+    <section class="welcome-page" id="welcomePage">
+        <button id="enterButton">click me</button>
+    </section>
+
+    <!-- Music Page -->
+    <main class="music-page hidden" id="musicPage">
+
+        <header class="music-header">
+            <h1>Our Music</h1>
+            <p class="subtitle">Songs that remind me of you.</p>
+        </header>
+
+        <section class="carousel-section">
+
+            <button class="carousel-arrow left-arrow" id="previousButton"
+                aria-label="Previous song">
+                &#10094;
+            </button>
+
+            <div class="carousel-container" id="carouselContainer">
+                <div class="carousel-ring" id="carouselRing"></div>
+            </div>
+
+            <button class="carousel-arrow right-arrow" id="nextButton"
+                aria-label="Next song">
+                &#10095;
+            </button>
+
+        </section>
+
+        <section class="song-information">
+            <p class="now-playing-label">NOW SELECTED</p>
+            <h2 id="songTitle">Loading songs...</h2>
+            <p id="songArtist"></p>
+        </section>
+
+        <section class="player">
+
+            <div class="player-artwork-container">
+                <img id="playerArtwork" src="" alt="Album artwork">
+            </div>
+
+            <div class="player-details">
+                <h3 id="playerTitle">Loading...</h3>
+                <p id="playerArtist"></p>
+
+                <div class="progress-container">
+                    <span id="currentTime">0:00</span>
+                    <input
+                        type="range"
+                        id="progressBar"
+                        min="0"
+                        max="30"
+                        value="0"
+                    >
+                    <span>0:30</span>
+                </div>
+
+                <div class="player-controls">
+                    <button id="playButton" aria-label="Play">
+                        &#9654;
+                    </button>
+
+                    <button id="pauseButton" aria-label="Pause">
+                        &#10074;&#10074;
+                    </button>
+                </div>
+
+                <div class="volume-container">
+                    <span>Volume</span>
+                    <input
+                        type="range"
+                        id="volumeControl"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.7"
+                    >
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Gift Section -->
+        <section class="gift-section">
+            <button id="giftButton" class="gift-button"
+                aria-label="Open your gift">
+                🎁
+            </button>
+        </section>
+
+        <!-- Gift Message Modal -->
+        <section class="gift-modal" id="giftModal"
+            aria-hidden="true">
+
+            <div class="gift-content">
+
+                <button id="closeGiftButton" class="close-gift-button"
+                    aria-label="Close message">
+                    &times;
+                </button>
+
+                <div class="gift-message">
+
+                    <h2>Happy New Year, baby!</h2>
+
+                    <p>
+                        Im happy na ikaw ang kasama ko rn before mag end ang year,
+                        well not exactly kasama ka but im happy na ikaw ang love ko,
+                        and masaya ako sa atin. I hope masaya ka rin sa akin, and i 
+                        hope na masaya ka sa love ko sayo baby, sobrang love kita baby
+                        kung alam mo lang gaano ako ka happy nung nalaman kong gusto mo
+                        ako, sobrang thankful ako sa love mo baby. And alam mo ba kahit 
+                        hindi tayo okay minsan baby, sobrang saya ko pa rin na akin ka
+                        hindi ako nagsisisi na ikaw ang love ko, and i hope na kahit anong
+                        mangyari baby, ako pa rin ang love mo, kasi ako baby kahit anong circumstances 
+                        ikaw pa rin ang love na love ko baby. Sana wag mo isiping iiwan kita baby
+                        at sana wag mo ring iisipin na iiwan kita baby kahit naiisip mo minsan na ganon, 
+                        hinding hindi kita iiwan baby. Pero sa lahat ng ito gusto ko ikaw lang talaga,
+                        ikaw lang guso ko kasama sa mga goals na sinabi natin and gusto ko ikaw lang
+                        babae na may love sa akin and me lang and lalaki na love na love ka.
+                        Happy new year baby, i love you so much baby, and i hope maging maayos tayo palagi
+                        despite sa mga problema natin, love na love kita baby, mwaaa!!!!!
+                    </p>
+
+                </div>
+
+                <!-- Bubu and Dudu GIF Coverflow -->
+                <div class="gift-gif-section">
+                    <div class="gift-gif-coverflow" id="giftGifCoverflow">
+
+                        <div class="gift-gif-card">
+                            <img
+                                src="https://media1.tenor.com/m/E7mnq1vxENYAAAAd/couples-cute-dudu-bubu.gif"
+                                alt="Bubu and Dudu"
+                            >
+                        </div>
+
+                        <div class="gift-gif-card">
+                            <img
+                                src="https://media1.tenor.com/m/h12vCX1VmzoAAAAd/bubu-dudu-bubu-dudu-love.gif"
+                                alt="Bubu and Dudu hugging"
+                            >
+                        </div>
+
+                        <div class="gift-gif-card">
+                            <img
+                                src="https://media.tenor.com/ISUaWs32c-QAAAAj/bubu-dudu-cute-couple.gif"
+                                alt="Bubu and Dudu cute couple"
+                            >
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <audio id="audioPlayer" preload="none"></audio>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
